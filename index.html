@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وزارة الصحة | South West</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#121a21;
+    --navy-deep:#061A2B;
+    --navy-soft:#872222;
+    --teal:#0C6B62;
+    --teal-light:#2FA79A;
+    --gold:#A9834F;
+    --gold-light:#C9A876;
+    --paper:#F3F0E8;
+    --paper-alt:#EAE5D6;
+    --ink:#13181C;
+    --ink-soft:#57616B;
+    --line:rgba(10,39,64,0.13);
+    --line-strong:rgba(10,39,64,0.24);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans Arabic', sans-serif;
+    line-height:1.8;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Tajawal', sans-serif;}
+  .serif{font-family:'Amiri', serif;}
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;}
+
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    background-image:radial-gradient(circle at 1.5px 1.5px, rgba(10,39,64,0.035) 1px, transparent 0);
+    background-size:24px 24px;
+    pointer-events:none;
+    z-index:0;
+  }
+
+  /* ===== Letterhead strip ===== */
+  .letterhead{background:var(--navy-deep);color:#B9C7CE;font-size:.78rem;position:relative;z-index:6;}
+  .letterhead-inner{
+    max-width:1180px;margin:0 auto;padding:9px 5%;
+    display:flex;justify-content:space-between;align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.06);
+  }
+  .letterhead .ref{letter-spacing:.4px;font-family:'Tajawal';}
+  .letterhead .status{display:flex;align-items:center;gap:8px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--teal-light);box-shadow:0 0 6px var(--teal-light);display:inline-block}
+
+  /* ===== Header ===== */
+  header.main{
+    background:linear-gradient(180deg,var(--navy) 0%, var(--navy-soft) 100%);
+    color:#fff;position:relative;z-index:5;
+    border-bottom:3px solid var(--gold);
+  }
+  .nav-wrap{
+    max-width:1180px;margin:0 auto;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 5%;
+  }
+  .brand{display:flex;align-items:center;gap:16px}
+  .brand img{width:52px;height:52px;object-fit:contain;}
+  .brand-text .en{
+    display:block;font-size:.66rem;letter-spacing:2.5px;color:var(--gold-light);
+    text-transform:uppercase;margin-bottom:3px;
+  }
+  .brand-text .ar{font-size:1.3rem;font-weight:700;font-family:'Tajawal'}
+  .brand-text .sub{font-size:.72rem;color:#9FB2BC;margin-top:2px}
+  nav ul{list-style:none;display:flex;gap:38px}
+  nav a{font-size:.9rem;font-weight:500;color:#B9C7CE;letter-spacing:.2px;cursor:pointer;transition:color .2s;}
+  nav a:hover{color:#fff}
+  .contact-btn{
+    background:var(--gold);color:var(--navy-deep);padding:10px 22px;border-radius:2px;
+    font-size:.82rem;font-weight:700;letter-spacing:.3px;cursor:pointer;transition:background .2s;
+  }
+  .contact-btn:hover{background:var(--gold-light);}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;z-index:2;max-width:1180px;margin:0 auto;
+    padding:100px 5% 80px;display:grid;grid-template-columns:1.15fr 0.85fr;gap:70px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-weight:600;
+    font-size:.78rem;letter-spacing:1.5px;margin-bottom:24px;text-transform:uppercase;
+  }
+  .eyebrow::before{content:"";width:30px;height:1.5px;background:var(--gold)}
+  .hero h1{font-size:2.65rem;font-weight:900;color:var(--navy);line-height:1.45;margin-bottom:24px;letter-spacing:-.3px;}
+  .hero h1 span{color:var(--teal)}
+  .hero p{color:var(--ink-soft);font-size:1.02rem;max-width:520px;margin-bottom:30px}
+  .info-row{display:flex;gap:14px;flex-wrap:wrap}
+  .info-chip{
+    border:1px solid var(--line-strong);color:var(--navy);padding:11px 22px;border-radius:2px;
+    font-weight:600;font-size:.85rem;background:rgba(255,255,255,0.4);
+  }
+
+  .seal-stage{display:flex;justify-content:center;align-items:center;position:relative;}
+  .seal-ring{position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(10,39,64,0.12);}
+  .seal-ring.inner{width:300px;height:300px;border-style:dashed;}
+  .seal-logo{width:220px;height:220px;object-fit:contain;position:relative;z-index:2;filter:drop-shadow(0 4px 24px rgba(10,39,64,0.18));}
+
+  /* ===== Stats ===== */
+  .stats{background:var(--navy);color:#fff;position:relative;z-index:2;}
+  .stats-inner{max-width:1180px;margin:0 auto;padding:44px 5%;display:grid;grid-template-columns:repeat(4,1fr);}
+  .stat{text-align:center;padding:0 20px;border-left:1px solid rgba(255,255,255,0.12);}
+  .stat:first-child{border-left:none}
+  .stat strong{display:block;font-family:'Tajawal';font-size:2.1rem;font-weight:700;color:var(--gold-light);}
+  .stat span{font-size:.8rem;color:#AEC1C9;margin-top:6px;display:block}
+
+  section{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:80px 5%;}
+  .section-head{max-width:660px;margin-bottom:50px}
+  .section-head .eyebrow{margin-bottom:16px}
+  .section-head h2{font-size:2rem;color:var(--navy);font-weight:700}
+  .section-head p{color:var(--ink-soft);margin-top:14px}
+
+  /* ===== Statement ===== */
+  .statement{
+    background:var(--paper-alt);border-right:3px solid var(--gold);padding:44px 50px;
+    display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;
+  }
+  .statement .portrait{
+    width:96px;height:96px;border-radius:50%;background:var(--navy);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid var(--gold);
+  }
+  .statement blockquote{font-family:'Amiri', serif;font-size:1.35rem;color:var(--navy);line-height:1.95;}
+  .statement .attribution{margin-top:16px;font-size:.85rem;color:var(--ink-soft);}
+  .statement .attribution b{color:var(--navy);font-family:'Tajawal'}
+
+  /* ===== Services ===== */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  .service{background:var(--paper);padding:38px 32px;}
+  .service .num{font-family:'Tajawal';font-size:.78rem;color:var(--gold);font-weight:700;letter-spacing:2px;display:block;margin-bottom:18px;}
+  .service h3{font-size:1.12rem;color:var(--navy);margin-bottom:10px;font-weight:700}
+  .service p{color:var(--ink-soft);font-size:.9rem}
+
+  /* ===== Bulletin ===== */
+  .bulletin-list{border-top:1px solid var(--line)}
+  .bulletin{display:grid;grid-template-columns:110px 1fr auto;gap:28px;align-items:start;padding:28px 0;border-bottom:1px solid var(--line);}
+  .bulletin .date{font-family:'Tajawal';font-weight:700;color:var(--teal);font-size:.82rem;background:var(--paper-alt);padding:9px 6px;border-radius:2px;text-align:center;}
+  .bulletin h3{color:var(--navy);font-size:1.03rem;margin-bottom:6px;font-weight:700}
+  .bulletin p{color:var(--ink-soft);font-size:.88rem}
+  .tag{align-self:center;font-size:.7rem;font-weight:700;color:#fff;background:var(--navy);padding:6px 14px;border-radius:2px;white-space:nowrap;letter-spacing:.3px;}
+  .tag.red{background:#8B3A3A}
+
+  /* ===== Directory ===== */
+  .directory{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .dcard{background:var(--navy);color:#EDEFEF;padding:36px;position:relative;overflow:hidden;}
+  .dcard::before{content:"";position:absolute;left:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle, rgba(47,167,154,0.28), transparent 70%);}
+  .dcard h3{font-size:1.15rem;margin-bottom:6px;color:#fff;font-weight:700}
+  .dcard .loc{font-size:.8rem;color:var(--gold-light);letter-spacing:.3px;margin-bottom:14px}
+  .dcard p{color:#B9C7CE;font-size:.88rem}
+  .dcard .meta{display:flex;gap:20px;margin-top:20px;font-size:.8rem;color:#9FB2BC;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.1);padding-top:16px}
+  .dcard .meta div strong{display:block;color:#fff;font-size:1.05rem;font-family:'Tajawal'}
+
+  /* ===== Contact strip ===== */
+  .info-strip{background:var(--navy-deep);color:#fff;}
+  .istrip-inner{max-width:1180px;margin:0 auto;padding:56px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:26px;}
+  .istrip-inner h2{font-size:1.55rem;color:#fff;font-weight:700}
+  .istrip-inner p{color:#8FA3AC;margin-top:8px;max-width:440px;font-size:.92rem}
+  .numbers{display:flex;gap:44px;flex-wrap:wrap}
+  .numbers div span{display:block;font-size:.72rem;color:#7E96A0;letter-spacing:.5px}
+  .numbers div strong{font-family:'Tajawal';font-size:1.7rem;color:var(--gold-light)}
+
+  footer.site{background:var(--navy-deep);color:#8FA3AC;font-size:.86rem;position:relative;z-index:2;border-top:1px solid rgba(255,255,255,0.07);}
+  .footer-grid{max-width:1180px;margin:0 auto;padding:60px 5% 30px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;}
+  .footer-grid h4{color:#fff;font-family:'Tajawal';font-size:.95rem;margin-bottom:18px}
+  .footer-grid ul{list-style:none}
+  .footer-grid li{margin-bottom:10px;color:#8FA3AC}
+  .footer-brand p{margin-top:14px;color:#7E96A0;font-size:.85rem;max-width:280px}
+  .footer-bottom{max-width:1180px;margin:0 auto;padding:22px 5%;border-top:1px solid rgba(255,255,255,0.06);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.78rem;color:#6E848F;}
+
+  @media (max-width:920px){
+    .hero{grid-template-columns:1fr;padding-top:60px}
+    .seal-stage{order:-1}
+    nav ul{display:none}
+    .services{grid-template-columns:1fr}
+    .directory{grid-template-columns:1fr}
+    .bulletin{grid-template-columns:60px 1fr}
+    .tag{display:none}
+    .istrip-inner{flex-direction:column;align-items:flex-start}
+    .stats-inner{grid-template-columns:repeat(2,1fr);row-gap:28px}
+    .stat{border-left:none}
+    .statement{grid-template-columns:1fr;text-align:center}
+    .statement .portrait{margin:0 auto}
+    .footer-grid{grid-template-columns:1fr 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="letterhead">
+  <div class="letterhead-inner">
+    <span class="ref">وزارة الصحة — الموقع الرسمي</span>
+    <span class="status"><span class="dot"></span> حالة الخدمة: طبيعية — الأحد 27 يوليو 2026</span>
+  </div>
+</div>
+
+<header class="main">
+  <div class="nav-wrap">
+    <div class="brand">
+      <img src="شعار وزاره الصحه.png" alt="شعار وزارة الصحة">
+      <div class="brand-text">
+        <span class="en">Ministry of Health  (EMS)</span>
+        <span class="ar">وزارة الصحة</span>
+        <span class="sub">مدينة الجنوب الغربي</span>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#services">الخدمات</a></li>
+        <li><a href="#bulletins">البيانات الرسمية</a></li>
+        <li><a href="#facilities">المنشآت الصحية</a></li>
+        <li><a href="#contact">التواصل</a></li>
+      </ul>
+    </nav>
+    <a class="contact-btn" href="#contact">تواصل معنا</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">الموقع الرسمي — وزارة الصحة</div>
+    <h1>حفظ الصحة العامة <span>مسؤولية وطنية</span> نؤديها بدقة ونزاهة.</h1>
+    <p>
+      المنصة الرسمية لوزارة الصحة في مدينه الجنوب الغربي، المعنية بتنظيم الخدمات الطبية،
+      إصدار التراخيص والوثائق الرسمية، والإشراف على المنشآت الصحية المعتمدة داخل حدود المدينه.
+    </p>
+    <div class="info-row">
+      <span class="info-chip">الموقع الرسمي</span>
+      <span class="info-chip">مدينة الجنوب الغربي</span>
+    </div>
+  </div>
+  <div class="seal-stage">
+    <div class="seal-ring"></div>
+    <div class="seal-ring inner"></div>
+    <img class="seal-logo" src="شعار وزاره الصحه.png" alt="شعار وزارة الصحة">
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><strong>3</strong><span>منشآت صحية معتمدة</span></div>
+    <div class="stat"><strong>+7</strong><span>كادر طبي مسجّل</span></div>
+    <div class="stat"><strong>24/7</strong><span>تغطية الطوارئ</span></div>
+    <div class="stat"><strong>25+</strong><span>معاملة رسمية موثّقة</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="statement">
+    <div class="portrait">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="8" r="4" stroke="#C9A876" stroke-width="1.6"/>
+        <path d="M4 20c1.5-4.5 5-6.5 8-6.5s6.5 2 8 6.5" stroke="#C9A876" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <blockquote class="serif">
+        "التزامنا في وزارة الصحة هو تقديم خدمة صحية منظمة وشفافة لكل مقيم في ساوث ويست،
+        وضمان استجابة سريعة وموثوقة في كل حالة."
+      </blockquote>
+      <div class="attribution"><b>مكتب الوزارة</b> — بيان صادر عن الإدارة العامة للشؤون الصحية</div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-head">
+    <div class="eyebrow">الخدمات</div>
+    <h2>الخدمات الرسمية المقدَّمة</h2>
+    <p>نظرة عامة على الخدمات التي تشرف عليها الوزارة، بالتنسيق مع الفرق الطبية والدفاع المدني.</p>
+  </div>
+  <div class="services">
+    <div class="service"><span class="num">01</span><h3>الطوارئ والإسعاف</h3><p>تنسيق فوري لفرق الإسعاف عند وقوع الحوادث أو الإصابات داخل حدود الجمهورية.</p></div>
+    <div class="service"><span class="num">02</span><h3>التراخيص الطبية</h3><p>إصدار وتجديد تراخيص مزاولة المهنة للأطباء والممرضين المعتمدين رسمياً.</p></div>
+    <div class="service"><span class="num">03</span><h3>الفحوصات والتقارير</h3><p>إصدار التقارير الطبية الرسمية المطلوبة للجهات الحكومية والقضائية.</p></div>
+    <div class="service"><span class="num">04</span><h3>شهادات الميلاد والوفاة</h3><p>توثيق الحالات الحيوية وفق الإجراءات المعتمدة من الوزارة.</p></div>
+    <div class="service"><span class="num">05</span><h3>التوظيف الطبي</h3><p>الإشراف على انضمام الكوادر لفرق المستشفيات المعتمدة.</p></div>
+    <div class="service"><span class="num">06</span><h3>الاستشارات العامة</h3><p>القناة الرسمية لاستفسارات وشكاوى المواطنين المتعلقة بالخدمة الصحية.</p></div>
+  </div>
+</section>
+
+<section id="bulletins">
+  <div class="section-head">
+    <div class="eyebrow">البيانات الرسمية</div>
+    <h2>آخر إعلانات الوزارة</h2>
+  </div>
+  <div class="bulletin-list">
+    <div class="bulletin">
+      <div class="date">28<br>يوليو</div>
+      <div><h3>فتح باب التقديم لوظائف الطاقم الطبي</h3><p>تعلن الوزارة عن فتح التقديم للانضمام إلى فرق الإسعاف والمستشفيات.</p></div>
+      <span class="tag">توظيف</span>
+    </div>
+    <div class="bulletin">
+      <div class="date">22<br>يوليو</div>
+      <div><h3>تحديث إجراءات إصدار التقارير الطبية</h3><p>تم تحديث آلية إصدار التقارير الطبية الرسمية لتسريع المعاملات بين الجهات.</p></div>
+      <span class="tag">إجراءات</span>
+    </div>
+  </div>
+</section>
+
+<section id="facilities">
+  <div class="section-head">
+    <div class="eyebrow">المنشآت الصحية</div>
+    <h2>دليل المستشفيات والمراكز المعتمدة</h2>
+  </div>
+  <div class="directory">
+    <div class="dcard">
+      <h3>مستشفى لوس سانتوس</h3>
+      <div class="loc">لوس سانتوس — ساوث ويست</div>
+      <p>المنشأة الرئيسية لتقديم كافة الخدمات الطبية والطوارئ على مدار الساعة.</p>
+      <div class="meta"><div><span>الحالة</span><strong>مفتوح</strong></div><div><span>الأسرة المتاحة</span><strong>12</strong></div><div><span>الفرق النشطة</span><strong>-</strong></div></div>
+    </div>
+    <div class="dcard">
+      <h3>مستشفى بوليتو الشمالي</h3>
+      <div class="loc">المنطقة الشماليه من بوليتو — ساوث ويست</div>
+      <p>مخصص للحالات الطارئة ايضا، الفحوصات الدورية، والاستشارات العامة.</p>
+      <div class="meta"><div><span>الحالة</span><strong>مفتوح</strong></div><div><span>الأسرة المتاحة</span><strong>15</strong></div><div><span>الفرق النشطة</span><strong>-</strong></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="info-strip" id="contact">
+  <div class="istrip-inner">
+    <div>
+      <h2>معلومات التواصل الرسمية</h2>
+      <p>للتواصل مع وزارة الصحة في مدينة ساوث ويست عبر القنوات الرسمية المعتمدة وهو تطبيق الدسكورد المعتمد لمدينه ساوث ويست.</p>
+    </div>
+    <div class="numbers">
+      <div><span>الطوارئ</span><strong>911EMS IN GAME</strong></div>
+      <div><span>مكتب الوزارة</span><strong>#وزارة-الصحة</strong></div>
+      <div><span>الشكاوى</span><strong>#دعم-فني</strong></div>
+    </div>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h4>وزارة الصحة — جمهورية ساوث ويست</h4>
+      <p>الجهة الرسمية المعنية بتنظيم القطاع الصحي وخدماته داخل المدينة.</p>
+    </div>
+    <div><h4>روابط الموقع</h4><ul>
+      <li><a href="#services">الخدمات</a></li>
+      <li><a href="#bulletins">البيانات الرسمية</a></li>
+      <li><a href="#facilities">المنشآت الصحية</a></li>
+    </ul></div>
+    <div><h4>التواصل</h4><ul>
+      <li><a href="https://discord.gg/SWV1">مكتب الوزارة</a></li>
+      <li><a href="https://discord.gg/SWV1">الشكاوى</a></li>
+    </ul></div>
+    <div><h4>ساعات العمل</h4><ul>
+      <li>الطوارئ: على مدار الساعة</li>
+      <li>المعاملات الإدارية: أيام الأسبوع</li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 وزارة الصحة — مدينة الجنوب الغربي</span>
+    <span>جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+</body>
+</html>
